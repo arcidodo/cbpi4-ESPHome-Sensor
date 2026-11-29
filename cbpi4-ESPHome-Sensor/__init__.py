@@ -22,8 +22,12 @@ logger = logging.getLogger(__name__)
 
 class ESPHomeSensor(CBPiSensor):
 
+    def __init__(self, cbpi, id, props):
+        super().__init__(cbpi, id, props)
+        self.value = None  # bestaat direct, ook voor de eerste ESPHome-meting
+
     async def on_start(self):
-        self.value = 0  # initial value visible to CBPi4 UI
+        # self.value blijft None tot de eerste ESPHome-meting
         self.host = self.props.get("Host")
         self.port = int(self.props.get("Port", 6053))
         key = self.props.get("Encryption Key") or None
